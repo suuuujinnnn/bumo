@@ -8,11 +8,13 @@ import {
 } from "react-router-dom";
 import { SiteLayout } from "../components/layout/SiteLayout";
 import { HomePage } from "../pages/HomePage";
-import { ListingPage } from "../pages/ListingPage";
+import { ActivityArchivePage, ActivityListPage } from "../pages/ActivityArchivePage";
+import { FamilyGuidePage } from "../pages/FamilyGuidePage";
+import { NoticesPage } from "../pages/NoticesPage";
 import { DetailPage } from "../pages/DetailPage";
 import { GuidePage } from "../pages/GuidePage";
 import { NotFoundPage } from "../pages/NotFoundPage";
-import { SupportPage } from "../pages/SupportPage";
+
 
 function RouteEffects() {
   const { pathname, hash, key } = useLocation();
@@ -51,13 +53,11 @@ export function App() {
       <Routes>
         <Route element={<SiteLayout />}>
           <Route index element={<HomePage />} />
-          <Route path="support">
-            <Route index element={<SupportPage />} />
-            <Route path=":id" element={<DetailPage area="support" />} />
-          </Route>
-          {(["activities", "news", "resources"] as const).map((area) => (
+          <Route path="resources/*" element={<Navigate replace to="/support" />} />
+          {(["activities", "news", "support"] as const).map((area) => (
             <Route key={area} path={area}>
-              <Route index element={<ListingPage area={area} />} />
+              <Route index element={{ activities: <ActivityArchivePage />, support: <FamilyGuidePage />, news: <NoticesPage /> }[area]} />
+              {area === "activities" && <Route path="list" element={<ActivityListPage />} />}
               <Route path=":id" element={<DetailPage area={area} />} />
             </Route>
           ))}

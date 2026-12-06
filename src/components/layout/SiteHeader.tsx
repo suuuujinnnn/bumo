@@ -1,14 +1,11 @@
 import { useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { Icon } from '../ui/Icon';
-import { SearchPanel } from './SearchPanel';
 import { SiteNavigation } from './SiteNavigation';
 import regionalLogo from '../../../docs/경기도장애인부모연대.svg';
 
 export function SiteHeader({ isHome = false }: { isHome?: boolean }) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const searchRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
   return (
     <header
@@ -26,7 +23,7 @@ export function SiteHeader({ isHome = false }: { isHome?: boolean }) {
             <img className="brand-logo" src={regionalLogo} alt="경기도장애인부모연대" />
           </span>
           <span className="brand-copy">
-            <span className="brand-location">사단법인 경기장애인부모연대</span>
+            <span className="brand-location"><span className="brand-legal-form">사단법인 </span>경기장애인부모연대</span>
             <span className="brand-name">
               의정부시지회
             </span>
@@ -37,20 +34,9 @@ export function SiteHeader({ isHome = false }: { isHome?: boolean }) {
           closeMobile={() => setMobileOpen(false)}
         />
         <div className="header-actions">
-          <Link
-            className="button button-primary header-donate"
-            to="/participate"
-          >
-            후원·회원 안내 <Icon name="diagonal" />
-          </Link>
-          <button
-            ref={searchRef}
-            className="icon-button search-trigger"
-            aria-label="검색"
-            onClick={() => dialogRef.current?.showModal()}
-          >
-            <Icon name="search" />
-          </button>
+          <NavLink className="membership-link" to="/participate" onClick={() => setMobileOpen(false)} aria-label="후원·회원 안내">
+            <span>후원·회원<span className="membership-suffix"> 안내</span></span>
+          </NavLink>
           <button
             ref={menuRef}
             className="icon-button menu-toggle"
@@ -63,7 +49,6 @@ export function SiteHeader({ isHome = false }: { isHome?: boolean }) {
           </button>
         </div>
       </div>
-      <SearchPanel dialogRef={dialogRef} triggerRef={searchRef} />
     </header>
   );
 }

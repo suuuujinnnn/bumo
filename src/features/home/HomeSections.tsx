@@ -1,138 +1,57 @@
 import { Link } from 'react-router-dom';
-import { Icon, type IconName } from '../../components/ui/Icon';
-import {
-  SampleLabel,
-  SectionHeading,
-  StatusBadge,
-} from '../../components/ui/ContentUI';
-import { featuredActivities, importantNotices } from '../../data/content';
-import { categoryLink, lifeStages, stageLink } from '../../data/navigation';
-import { ActivityArtwork, ConnectionArtwork } from './HomeArtwork';
+import { Icon } from '../../components/ui/Icon';
+import { SectionHeading } from '../../components/ui/ContentUI';
+import { activities, notices } from '../../data/content';
+import { areaInfo, lifeStages, stageLink } from '../../data/navigation';
+import meetingIllustration from '../../assets/parents-meeting.webp';
 import { LifeStageArtwork } from '../../components/ui/LifeStageArtwork';
 
 export function Hero() {
   return (
-    <section className="hero">
-      <div className="container hero-grid">
+    <section className="hero" aria-labelledby="home-title">
+      <div className="hero-grid">
         <div className="hero-copy">
-          <p className="hero-kicker">
-            <span aria-hidden="true" />
-            의정부의 장애인 가족과 함께합니다
-          </p>
-          <h1 tabIndex={-1}>
-            혼자 고민하지 않도록,
-            <br />
-            <span>우리 곁의 연결</span>을 만듭니다.
-          </h1>
+          <p className="hero-kicker">사단법인 경기장애인부모연대</p>
+          <h1 id="home-title" tabIndex={-1}>의정부시지회</h1>
           <p className="hero-description">
-            아이의 성장부터 가족의 일상까지,
-            <br className="desktop-break" /> 필요한 정보를 찾고, 서로의 힘이 되어주세요.
+            의정부에서 발달장애인 자녀를 키우는 부모들이 모였습니다.
+            이웃과 징검다리 축제를 열고, 자녀가 학교를 마친 뒤에도
+            배울 수 있도록 평생교육센터 설치를 제안해 왔습니다.
           </p>
           <div className="hero-buttons">
-            <Link className="button button-primary" to="/support">
-              나에게 필요한 정보 찾기{' '}
-              <span className="button-arrow">
-                <Icon name="arrow" />
-              </span>
-            </Link>
-            <Link className="hero-secondary" to="/about">
-              부모연대 소개 <Icon name="diagonal" />
+            <Link className="hero-primary" to="/about">지회 소개 <Icon name="arrow" /></Link>
+            <Link className="hero-secondary" to="/about#history">
+              지회 연혁 <Icon name="arrow" />
             </Link>
           </div>
         </div>
-        <ConnectionArtwork />
-      </div>
-      <div className="hero-footer container">
-        <span>
-          <span className="online-dot" aria-hidden="true" />
-          정보로 가까워지고, 연대로 단단해지는 우리
-        </span>
-        <span className="hero-values">
-          권리 <span aria-hidden="true">✳</span> 자립{' '}
-          <span aria-hidden="true">✳</span> 함께하는 삶
-        </span>
+        <img className="hero-illustration" src={meetingIllustration} width="1536" height="1024"
+          alt="햇살이 드는 동네 모임 공간에서 부모와 자녀가 둘러앉아 대화하는 모습을 그린 삽화" fetchPriority="high" />
       </div>
     </section>
   );
 }
 
-const quickServices: { title: string; to: string; icon: IconName }[] = [
-  { title: '생애주기별 정보', to: '/support', icon: 'book' },
-  { title: '부모연대 소개', to: '/about', icon: 'pin' },
-  { title: '상담·문의', to: '/about#contact', icon: 'message' },
-  {
-    title: '교육·행사',
-    to: categoryLink('news', '행사 일정'),
-    icon: 'calendar',
-  },
-  {
-    title: '정책자료',
-    to: categoryLink('resources', '정책자료'),
-    icon: 'file',
-  },
-  { title: '후원·회원가입', to: '/participate', icon: 'heart' },
-];
-export function QuickServices() {
-  return (
-    <section className="quick-services container" aria-labelledby="quick-title">
-      <div className="quick-heading">
-        <span className="eyebrow">어디서부터 시작할까요?</span>
-        <h2 id="quick-title">
-          찾고 있던 정보,
-          <br />
-          여기서 바로.
-        </h2>
-      </div>
-      <ul>
-        {quickServices.map((service) => (
-          <li key={service.to}>
-            <Link to={service.to}>
-              <span className="quick-icon">
-                <Icon name={service.icon} />
-              </span>
-              <span>{service.title}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
 export function ImportantNotices() {
   return (
-    <section
-      className="important-section container"
-      aria-labelledby="important-title"
-    >
-      <div className="important-heading">
-        <span className="eyebrow">지금 확인해 보세요</span>
-        <h2 id="important-title">
-          알려드립니다<span className="accent-dot">.</span>
-        </h2>
-        <Link className="text-link" to="/news">
-          공지 모두 보기 <Icon name="arrow" />
-        </Link>
-        <span className="notice-decoration" aria-hidden="true">
-          <Icon name="calendar" />
-        </span>
-      </div>
+    <section className="important-section container" aria-label="공지">
+      <SectionHeading title="공지" to="/news" linkLabel="공지 모두 보기" />
       <ul className="important-list">
-        {importantNotices.map((entry) => (
+        {notices.slice(0, 3).map((entry) => (
           <li key={entry.id}>
             <div className="notice-status">
-              <StatusBadge status={entry.status!} />
-              <SampleLabel />
+              <span className="category-label">{entry.category}</span>
             </div>
             <div>
               <h3>
                 <Link to={`/news/${entry.id}`}>{entry.title}</Link>
               </h3>
               <p>
-                <span>예시 신청 기간 {entry.applicationPeriod}</span>
-                <span>예시 행사일 {entry.eventDate}</span>
+                <span>{entry.publisher}</span>
+                {entry.period && <span>{entry.period}</span>}
               </p>
             </div>
-            <Icon name="diagonal" />
+            <time dateTime={entry.date.replaceAll('.', '-')}>{entry.date}</time>
           </li>
         ))}
       </ul>
@@ -143,36 +62,23 @@ export function FeaturedActivities() {
   return (
     <section className="section container activities-section">
       <SectionHeading
-        eyebrow="권리로 이어지는 발걸음"
-        title="함께 만드는 변화"
-        to="/activities"
-        linkLabel="활동 모두 보기"
+        title="활동 기록"
+        to="/activities/list"
+        linkLabel="활동 기록 모두 보기"
       />
       <div className="activity-grid">
-        {featuredActivities.map((entry, index) => (
+        {activities.slice(0, 3).map(entry => (
           <article className="activity-card" key={entry.id}>
-            <Link
-              className="activity-image-link"
-              to={`/activities/${entry.id}`}
-              aria-label={`${entry.title} 활동 예시 읽기`}
-              tabIndex={-1}
-            >
-              <ActivityArtwork variant={index} />
-            </Link>
-            <div className="item-labels">
-              <span className="category-label">{entry.category}</span>
-              <SampleLabel />
-            </div>
-            <h3>
-              <Link to={`/activities/${entry.id}`}>{entry.title}</Link>
-            </h3>
-            <p>{entry.summary}</p>
-            <Link
-              className="text-link activity-read"
-              to={`/activities/${entry.id}`}
-              aria-label={`${entry.title} 활동 읽기`}
-            >
-              활동 읽기 <Icon name="diagonal" />
+            <Link to={`/activities/${entry.id}`} aria-labelledby={`featured-${entry.id}`}>
+              {entry.image && <img src={entry.image.src} alt="" loading="lazy" width="1100" height="733" />}
+              <div className="activity-copy">
+                <p className="activity-byline">
+                  <time dateTime={entry.date.replaceAll('.', '-')}>{entry.date}</time>
+                  <span>지회 {entry.role}</span>
+                </p>
+                <h3 id={`featured-${entry.id}`}>{entry.title}</h3>
+                <p className="activity-place"><Icon name="pin" />{entry.place}</p>
+              </div>
             </Link>
           </article>
         ))}
@@ -189,25 +95,16 @@ const stageDescriptions = [
 ];
 export function LifeStageLinks() {
   return (
-    <section className="life-section">
-      <div className="container">
-        <SectionHeading
-          eyebrow="삶의 모든 시기에, 필요한 정보"
-          title="모든 오늘에, 필요한 연결"
-          to="/support"
-          linkLabel="지원정보 모두 보기"
-        />
-        <div className="life-grid">
-          {lifeStages.map((stage, index) => (
-            <Link key={stage} to={stageLink(stage)}>
-              <span className="life-number">0{index + 1}</span>
-              <LifeStageArtwork index={index} />
-              <h3>{stage}</h3>
-              <p>{stageDescriptions[index]}</p>
-              <Icon name="arrow" />
-            </Link>
-          ))}
-        </div>
+    <section className="life-section container">
+      <SectionHeading title={areaInfo.support.title} to="/support" linkLabel="자료 모두 보기" />
+      <div className="life-grid">
+        {lifeStages.map((stage, index) => (
+          <Link key={stage} to={stageLink(stage)}>
+            <LifeStageArtwork index={index} />
+            <h3>{stage}</h3>
+            <p>{stageDescriptions[index]}</p>
+          </Link>
+        ))}
       </div>
     </section>
   );

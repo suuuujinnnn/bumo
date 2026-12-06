@@ -1,44 +1,44 @@
 import { Link } from 'react-router-dom';
-import type { Content } from '../../types/content';
-import { getSupportInfo, topicIcons } from '../../data/support';
+import type { LearningMaterial } from '../../types/content';
 import { Icon } from '../../components/ui/Icon';
-import { SampleLabel } from '../../components/ui/ContentUI';
 
 export function SupportCard({
   entry,
   search,
 }: {
-  entry: Content;
+  entry: LearningMaterial;
   search: string;
 }) {
-  const info = getSupportInfo(entry);
   return (
     <article className="support-card">
       <div className="support-card-top">
         <span className="support-topic-icon">
-          <Icon name={topicIcons[info.topic] || 'book'} />
+          <Icon name="book" />
         </span>
         <div className="item-labels">
-          <span className="category-label">{entry.lifeStage}</span>
-          <SampleLabel />
+          <span className="category-label">{entry.stage}</span>
         </div>
       </div>
-      <span className="support-topic">{info.topic}</span>
+      <span className="support-topic">{entry.topic}</span>
       <h3>
         <Link to={`/support/${entry.id}${search}`}>{entry.title}</Link>
       </h3>
       <dl className="support-facts">
         <div>
-          <dt>이런 분께</dt>
-          <dd>{info.audience}</dd>
+          <dt>발행기관</dt>
+          <dd>{entry.publisher}</dd>
         </div>
         <div>
           <dt>알아볼 내용</dt>
-          <dd>{info.learn}</dd>
+          <dd>{entry.summary}</dd>
+        </div>
+        <div>
+          <dt>문의처</dt>
+          <dd>{entry.contact.name}<br /><a href={'tel:' + entry.contact.phone.replaceAll('-', '')}>{entry.contact.phone}</a></dd>
         </div>
       </dl>
       <div className="support-card-footer">
-        <span>{entry.category}</span>
+        <a href={entry.sources[0].url}>원문 보기 <Icon name="diagonal" /></a>
         <Link
           to={`/support/${entry.id}${search}`}
           aria-label={`${entry.title} 안내 읽기`}
@@ -58,26 +58,21 @@ export function SupportHelp() {
           <Icon name="message" />
         </span>
         <h2>
-          어디서부터
-          <br />
-          시작할지 모르겠다면
+          의정부에서 가족 상담을 받고 싶다면
         </h2>
         <p>
-          궁금한 점을 정리하고,
-          <br />
-          의정부 부모연대의 문의 안내를 살펴보세요.
+          돌봄 고민을 이야기하거나 지역 복지기관을 찾을 때 문의할 수 있는 곳입니다.
         </p>
-        <Link className="text-link" to="/about#contact">
-          상담·문의 안내 <Icon name="arrow" />
+        <Link className="text-link" to="/support/local-family-counsel">
+          장애인가족지원센터 안내 <Icon name="arrow" />
         </Link>
-        <span className="help-pending">공식 연락처 추후 입력</span>
       </div>
       <div className="help-panel help-panel-easy">
         <Icon name="book" />
-        <h2>쉬운 말로 읽고 싶어요</h2>
-        <p>천천히 읽으며 이해할 수 있는 정보를 모았습니다.</p>
-        <Link className="text-link" to="/resources?category=쉬운%20정보">
-          쉬운 정보 모아보기 <Icon name="arrow" />
+        <h2>입학을 앞두셨나요?</h2>
+        <p>국립특수교육원의 이음교육 자료에서 입학 준비 내용을 살펴보세요.</p>
+        <Link className="text-link" to="/support/school-transitions">
+          입학 준비 자료 보기 <Icon name="arrow" />
         </Link>
       </div>
     </aside>

@@ -1,19 +1,6 @@
 import { Link } from 'react-router-dom';
-import type { RecruitmentStatus } from '../../types/content';
 import { Icon } from './Icon';
 
-export function SampleLabel() {
-  return <span className="sample-label">예시</span>;
-}
-export function StatusBadge({ status }: { status: RecruitmentStatus }) {
-  return (
-    <span
-      className={`status-badge ${status === '모집 중' ? 'is-open' : status === '마감' ? 'is-closed' : 'is-upcoming'}`}
-    >
-      {status}
-    </span>
-  );
-}
 export function SectionHeading({
   eyebrow,
   title,

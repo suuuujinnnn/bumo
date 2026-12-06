@@ -1,0 +1,107 @@
+.notice-search {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block: 24px 32px;
+}
+.notice-search .select-filter, .notice-query {
+  display: grid;
+  gap: 5px;
+  font-size: .84rem;
+  font-weight: 700;
+}
+.notice-query { flex: 1 1 220px; }
+.notice-search input, .notice-search select {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 8px 13px;
+  border: 1px solid #ae9c91;
+  border-radius: 7px;
+  background-color: white;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+.notice-search select { padding-right: 32px; }
+.search-submit, .search-clear {
+  min-height: 46px;
+  border-radius: 7px;
+  padding: 8px 20px;
+  border: 1px solid var(--line);
+  font-size: .88rem;
+}
+.search-submit { background: var(--teal-dark); color: white; }
+.search-clear { background: transparent; }
+.notice-empty { padding: 40px 16px; text-align: center; border-block: 1px solid var(--line); }
+.notice-empty p { margin: 8px 0 18px; color: var(--muted); }
+.listing-news .content-item { position: relative; }
+.listing-news .content-item h3 a::after { content: ''; position: absolute; inset: 0; }
+@media (max-width: 560px) {
+  .notice-search { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+  .notice-search .select-filter, .notice-query { grid-column: 1 / -1; }
+}
+.guide-about .section-navigation a[aria-current] {
+  color: var(--teal-dark);
+  background: var(--pale);
+  font-weight: 700;
+}
+.about-panel { min-width: 0; scroll-margin-top: 24px; padding: 6px 0 24px; }
+.about-panel > h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.4; margin: 0 0 20px; }
+.about-panel > p { max-width: 68ch; line-height: 1.95; color: var(--muted); margin: 0 0 20px; }
+.about-panel > p a { color: var(--teal-dark); text-underline-offset: 4px; }
+.branch-phones, .visit-places { margin-block: 24px; border-top: 1px solid var(--line); }
+.branch-phones > div, .visit-places li { display: flex; align-items: baseline; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.branch-phones dt { min-width: 90px; color: var(--muted); }
+.branch-phones dd { margin: 0; font-weight: 700; }
+.visit-map { margin: 24px 0; }
+.visit-map img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 15px; }
+.visit-map figcaption { font-size: .75rem; margin-top: 8px; color: var(--muted); }
+.visit-places h3 { font-size: 1.03rem; }
+.visit-places p { margin: 5px 0 9px; color: var(--muted); }
+.place-marker { display: grid; place-items: center; flex: 0 0 27px; height: 27px; border-radius: 50%; background: var(--teal-dark); color: white; font-weight: 700; }
+.gallery-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.gallery-heading h2, .activity-fields .section-heading h2 { font-size: clamp(1.4rem, 2.5vw, 2rem); margin: 0; }
+.gallery-controls { display: flex; gap: 6px; }
+.gallery-controls button { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #fffefa; border: 1px solid var(--line); color: var(--ink); font-weight: bold; }
+.gallery-controls button:hover { background: var(--pale); }
+.gallery-controls button .icon { width: 18px; }
+.gallery-controls .previous { transform: rotate(180deg); }
+.gallery-viewport { position: relative; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #bfaaa1 transparent; padding: 4px 4px 12px; }
+.gallery-viewport .activity-record-grid { display: flex; gap: clamp(14px, 2vw, 26px); }
+.gallery-viewport .activity-record-grid > li { flex: 0 0 40%; min-width: 0; scroll-snap-align: start; }
+.gallery-viewport .activity-media { aspect-ratio: 2.3; }
+.activity-fields { margin-top: clamp(40px, 5vw, 70px); }
+.activity-fields .section-heading { margin-bottom: 18px; }
+.field-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.field-links a { display: flex; flex-direction: column; align-items: flex-start; height: 100%; padding: clamp(18px, 2.25vw, 32px); background: #fbecd9; border-radius: 18px; text-decoration: none; }
+.field-links .field-community { background: #ebeee1; }
+.field-links .field-advocacy { background: #efe8f1; }
+.field-symbol { margin-bottom: 20px; }
+.field-links h3 { font-size: 1.2rem; }
+.field-links p { color: var(--muted); margin: 6px 0 24px; line-height: 1.6; }
+.field-links a:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+.field-tail { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: auto; font-size: .84rem; font-weight: 700; }
+.field-tail .icon { width: 18px; }
+.activity-list-page > h1 { margin-block: 20px 24px; font-size: clamp(1.65rem, 3.8vw, 2.8rem); }
+.archive-filters { display: flex; gap: 14px; flex-wrap: wrap; align-items: end; padding-block: 16px 24px; border-block: 1px solid var(--line); margin-bottom: 30px; }
+.archive-filters label { display: grid; gap: 6px; font-size: .85rem; font-weight: bold; }
+.archive-filters select { padding: 10px; min-height: 44px; font: inherit; background: #fffefa; color: var(--ink); border: 1px solid #ab978c; border-radius: 8px; }
+.archive-filters button { min-height: 44px; }
+@media (max-width: 700px) {
+  .visit-map img { height: clamp(265px, 65vw, 340px); object-fit: cover; object-position: 60% center; }
+  .guide-about .guide-layout { grid-template-columns: 1fr; gap: 24px; }
+  .guide-about .section-navigation { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2px; padding: 8px; }
+  .guide-about .section-navigation a { padding: 10px 7px; gap: 6px; }
+  .guide-about .section-navigation a > .icon:last-child { display: none; }
+  .gallery-viewport .activity-record-grid > li { flex-basis: 84%; }
+  .gallery-viewport .record-copy { padding: 16px; }
+  .field-links { grid-template-columns: 1fr; gap: 10px; }
+  .field-links a { display: grid; grid-template-columns: 26px 1fr auto; gap: 3px 9px; align-items: center; }
+  .field-symbol { margin: 0; grid-row: 1 / 3; }
+  .field-links h3 { font-size: 1.02rem; }
+  .field-links p { grid-column: 2 / -1; grid-row: 2; margin: 0; font-size: .84rem; }
+  .field-tail { grid-column: 3; grid-row: 1; gap: 8px; font-size: .72rem; }
+  .activity-fields .section-heading { display: flex; align-items: center; gap: 8px; }
+}

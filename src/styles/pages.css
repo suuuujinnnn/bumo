@@ -513,22 +513,6 @@
   height: 15px;
   margin-left: auto;
 }
-.guide-side-note {
-  padding: 24px;
-  background: #fff7ec;
-  margin-top: 18px;
-  border-radius: 22px;
-  font-size: 0.79rem;
-}
-.guide-side-note p {
-  margin-block: 12px;
-}
-.guide-side-note a {
-  display: inline-block;
-  padding-block: 8px;
-  font-weight: 700;
-  color: var(--teal);
-}
 .guide-sections {
   min-width: 0;
   display: grid;
@@ -1364,9 +1348,6 @@
   .guide-layout {
     grid-template-columns: 1fr;
   }
-  .guide-side-note {
-    display: none;
-  }
   .section-navigation {
     padding: 18px;
   }
@@ -1536,5 +1517,66 @@
   .preparation-steps li {
     padding: 15px;
     gap: 11px;
+  }
+}
+.archive-year {
+  margin-top: 1.75rem;
+}
+.archive-year > h2, .archive-year > h3 {
+  font-size: 1.2rem;
+  color: var(--teal);
+  margin-bottom: .5rem;
+}
+.branch-timeline {
+  margin-block: 1rem .5rem;
+}
+.branch-timeline li {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: .75rem;
+  padding-block: .8rem;
+  border-top: 1px solid var(--line);
+}
+.branch-timeline time, .branch-timeline p {
+  color: var(--muted);
+  font-size: .875rem;
+}
+.branch-timeline time {
+  font-variant-numeric: tabular-nums;
+}
+.branch-timeline a {
+  font-weight: 700;
+}
+.branch-timeline p {
+  margin-top: .25rem;
+}
+.branch-timeline time {
+  color: var(--teal);
+  font-weight: 700;
+}
+.branch-timeline .text-link {
+  font-size: .8rem;
+}
+.record-illustration {
+  margin: 1.5rem 0;
+}
+.record-illustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.record-illustration figcaption {
+  margin-top: .4rem;
+  color: var(--muted);
+  font-size: .8rem;
+}
+@media (max-width: 600px) {
+  .branch-timeline li {
+    grid-template-columns: 1fr;
+    gap: .25rem;
   }
 }

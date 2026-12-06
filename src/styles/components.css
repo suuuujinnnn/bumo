@@ -146,52 +146,6 @@
   display: inline-block;
   padding-block: 6px;
 }
-.search-dialog {
-  border-radius: 24px;
-  border: 1px solid var(--line);
-  padding: 32px;
-  width: min(540px, calc(100% - 32px));
-  max-height: calc(100dvh - 48px);
-  overflow-y: auto;
-  color: var(--ink);
-  background: white;
-  box-shadow: 0 24px 80px #102b3633;
-}
-.search-dialog::backdrop {
-  background: #122d3bd1;
-}
-.dialog-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-}
-.dialog-heading .eyebrow {
-  margin: 0;
-}
-.search-dialog h2 {
-  margin-block: 16px 8px;
-}
-.search-dialog > p {
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-.search-destinations {
-  margin-top: 28px;
-  border-top: 1px solid var(--line);
-}
-.search-destinations a {
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--line);
-  text-decoration: none;
-  font-size: 0.9rem;
-}
-.search-destinations a .icon:last-child {
-  margin-left: auto;
-}
 .empty-state {
   text-align: center;
   padding: 64px 16px;
@@ -225,8 +179,5 @@
   }
   .text-link {
     gap: 10px;
-  }
-  .search-dialog {
-    padding: 22px;
   }
 }
